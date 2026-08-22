@@ -55,6 +55,23 @@ if(EXISTS "${MM8_PRELOADED_MODS}/packages")
         COMMENT "Preloading the Mega Man 8 mod catalog")
 endif()
 
+# Game-owned art that game.toml points at with a relative path (the widescreen
+# border). Without this the file only exists in the source tree, so a build dir
+# works (its "project root" walks up to the repo) while a packaged copy does
+# not — the border silently failed to load there.
+foreach(_MM8_ASSET widescreen_border.png widescreen_border_tile.png)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/assets/${_MM8_ASSET}")
+        add_custom_command(TARGET psx-runtime POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory
+                "$<TARGET_FILE_DIR:psx-runtime>/assets"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${CMAKE_CURRENT_SOURCE_DIR}/assets/${_MM8_ASSET}"
+                "$<TARGET_FILE_DIR:psx-runtime>/assets/${_MM8_ASSET}"
+            COMMENT "Staging ${_MM8_ASSET}"
+            VERBATIM)
+    endif()
+endforeach()
+
 # Stage runtime configs next to the exe for direct build/ launches. Only copy
 # files that exist — never fail POST_BUILD when game_options.toml is absent.
 foreach(_PSX_RUNTIME_CONFIG game.toml game_options.toml)

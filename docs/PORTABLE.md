@@ -74,3 +74,9 @@ the bundled copy.
   package's `saves/bookmarks/` to get the launcher's "Start at" row there.
 * Re-run the script after any change to the game or the framework — the
   binary and its shard cache must come from the same build.
+* Anything `game.toml` names with a relative path must exist INSIDE the
+  package. The widescreen border was the one that got this wrong: it lived
+  only in the source tree, so a dev launch found it (that "project root" walks
+  up to the repo) while the package logged `nw_border … could not be read` and
+  showed plain black bars. CMake now stages `assets/*.png` beside the exe and
+  the packager also copies them straight from the source tree.

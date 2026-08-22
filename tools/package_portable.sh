@@ -105,6 +105,7 @@ say "assembling $out"
 rm -rf "$out"; mkdir -p "$out"/{assets,bios,lib,saves,game-assets}
 cp "$exe" "$out/MegaMan8_Recompiled"
 cp -r "$root/$build/assets/." "$out/assets/" 2>/dev/null || true
+cp "$root"/assets/*.png "$out/assets/" 2>/dev/null || true   # game-owned art game.toml names
 cp -r "$root/$build/mods" "$out/" 2>/dev/null || true
 cp "$root/$build/game_options.toml" "$out/" 2>/dev/null || true
 cp "$root/psxrecomp/bios/openbios.bin" "$out/bios/" 2>/dev/null || true
