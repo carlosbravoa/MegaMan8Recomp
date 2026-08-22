@@ -82,6 +82,26 @@ Details that matter in practice:
 `tools/ws_headless.sh --camera smart|center|left` selects it headless;
 `gpu_state.ws` shows `nw_left/nw_right`, `nw_dyn_target`, `nw_void`.
 
+#### The border art
+
+`assets/widescreen_border.png` (426×240, tiled from
+`assets/widescreen_border_tile.png`) is the NOW LOADING screen's Metool
+pattern: one 128×64 cell lifted from a native capture of that screen, phased
+so a whole Metool sits inside a 53-px strip, tiled static and dimmed to 85 %.
+Replace the PNG for a different look; any size works.
+
+`[widescreen] border_43 = true` paints the same image into the **window's 4:3
+pillarbox bars** — plain 4:3 play, fullscreen on a wide monitor — instead of
+black; movies keep the cinematic black. Both border blits follow the present's
+filter (Display → antialiasing: off ⇒ nearest ⇒ the bars are as crisp as the
+game), and the window blit inverts its destination rows because a framebuffer
+blit counts rows from the bottom while the image is uploaded top-first (that
+is what had the bars upside down).
+
+CMake stages this art next to the exe: `game.toml` names it with a relative
+path, and only the *source tree* used to have it, so packaged copies came out
+with plain black bars (`docs/PORTABLE.md`).
+
 #### Verified
 
 | check | result |
@@ -91,6 +111,7 @@ Details that matter in practice:
 | Smart, 101 samples of walking + a pause-menu cycle | `L` 0 → 53 as the map opens, **0 frames with a border**, no flashes |
 | Underground band (tile cols 128–239), from the map, final formula | 2048 → `L=0`; 2150–3400 → `L=53`; 3480/3500/3520 → `L=66/86/106` (right-anchored), no borders anywhere |
 | Surface incl. the boss end | centred throughout, right-anchored only past the map's last column, no borders |
+| 4:3 fullscreen bars (dev build and packaged build, 1920×1080) | upright, matching the source art, 8 unique colours — the PNG's exact palette, i.e. no blending |
 | Probe vs. what is on screen | intro 53 vs 53 measured empty px, Frost/Grenade 53 vs 53, Tengu 41 vs 31 (the extra is Tengu's quad-drawn sky, which the tile probe cannot see) |
 
 ### Left-anchored reveal — the design
