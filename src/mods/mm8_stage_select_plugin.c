@@ -43,7 +43,11 @@
 #define FEATURE "stage-select"
 #define OPTION  "stage"
 
-static int s_applied = 0;
+/* Starts disarmed: the runtime dispatches function-entry hooks even while the
+ * feature is off, and the option lookup then returns its default "0", which
+ * would overwrite every stage the player picks with stage 00. Only the
+ * activation callback below arms the one-shot. */
+static int s_applied = 1;
 
 /* Selected stage index, or -1 when the option is absent/unset/out of range. */
 static int mm8_selected_stage(void) {
